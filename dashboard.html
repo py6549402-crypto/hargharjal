@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h2>Har Ghar Jal</h2>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#" onclick="logout()">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="dashboard">
+
+  <!-- 🔥 Dynamic Name -->
+  <h2>Welcome <span id="username">User</span> 👋</h2>
+
+  <div class="card">
+    <h3>Connection Status</h3>
+    <p>Active ✅</p>
+  </div>
+
+  <div class="card">
+    <h3>Monthly Payment</h3>
+    <p>₹100</p>
+    <button onclick="payNow()">Pay Now</button>
+  </div>
+
+  <div class="card">
+    <h3>Download Receipt</h3>
+   <button onclick="downloadPDF()">Download PDF</button>
+  </div>
+
+</div>
+
+<script>
+  // 🔥 User data get karo
+  let user = localStorage.getItem("user");
+
+  if (user) {
+    user = JSON.parse(user);
+    document.getElementById("username").innerText = user.name;
+  } else {
+    // agar login nahi hai
+    window.location.href = "login.html";
+  }
+
+  // 🔓 Logout function
+  function logout() {
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+  }
+
+    function downloadPDF() {
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if (user) {
+      window.open("http://localhost:5000/download/" + user.id);
+    } else {
+      alert("User not found");
+    }
+  }
+
+  // 🔹 DEMO PAYMENT
+function payNow() {
+  let confirmPay = confirm("₹100 payment karna hai?");
+
+  if (confirmPay) {
+    alert("Payment Successful ✅");
+
+    // payment status save
+    localStorage.setItem("paid", "yes");
+  } else {
+    alert("Payment Cancelled ❌");
+  }
+
+}
+
+// 🔹 PDF DOWNLOAD CONTROL
+function downloadPDF() {
+  let paid = localStorage.getItem("paid");
+
+  if (paid === "yes") {
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    // PDF open
+    window.open("http://localhost:5000/download/" + user.id);
+  } else {
+    alert("❌ Pehle payment karo");
+  }
+}
+
+
+</script>
+
+</body>
+</html>
