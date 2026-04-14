@@ -11,10 +11,11 @@ app.use(cors());
 
 // Database connection
 const db = mysql.createConnection({
-  host: 'localhost',
+  host: 'maglev.proxy.rlwy.net',
   user: 'root',
-  password: '123456', // apna password
-  database: 'hargharjal'
+  password: 'SDvATnUgPkTSOwcqqdQEQHxYTCBovJSg',
+  database: 'railway',
+  port: 26470
 });
 
 db.connect((err) => {
